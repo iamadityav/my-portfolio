@@ -29,7 +29,6 @@ const stack = [
     ctx: 'Razorpay subscriptions (Blue and Elite plans) behind one paywall. Mixpanel, Meta App Events and Firebase analytics with referral deep linking.', pill: 'Subscriptions + growth' },
 ];
 
-/* ---------- small helpers ---------- */
 function CountUp({ to, suffix = '' }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
@@ -55,7 +54,6 @@ const Pill = ({ children }) => (
   <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border" style={{ borderColor: ACCENT, color: ACCENT }}>{children}</span>
 );
 
-/* ---------- tilting avatar ---------- */
 function AvatarCard() {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -84,12 +82,10 @@ function AvatarCard() {
   );
 }
 
-/* ---------- main ---------- */
 function About({ notify }) {
   const [active, setActive] = useState(0);
   const [meta, setMeta] = useState('PDF');
 
-  // Real file details for the resume button (size, last updated), when the file is served
   useEffect(() => {
     fetch(profile.resume, { method: 'HEAD' }).then((r) => {
       if (!r.ok || !(r.headers.get('content-type') || '').includes('pdf')) return;
@@ -111,16 +107,15 @@ function About({ notify }) {
   const keycap = 'text-[11px] font-mono px-2 py-0.5 rounded border border-gray-600 text-gray-300';
 
   return (
-    <section id="about" className="relative min-h-screen py-20 px-4 sm:px-8 text-white overflow-hidden">
+    <section id="about" className="relative min-h-screen py-20 px-4 sm:px-8 text-white overflow-x-clip">
       <div className="absolute -top-20 right-0 w-[60vw] h-[60vw] pointer-events-none" aria-hidden="true"
         style={{ background: 'radial-gradient(circle, rgba(58,191,0,0.14), transparent 65%)' }} />
 
       <div className="relative mx-auto max-w-7xl grid lg:grid-cols-[1.25fr_1fr] gap-8">
-        {/* ---------- left: narrative + dependency matrix ---------- */}
         <div>
-          <p className="font-mono text-xs sm:text-sm tracking-wide mb-4" style={{ color: ACCENT }}>// DIAGNOSTICS & SYSTEM ARCHITECTURE</p>
+          <p className="font-mono text-xs sm:text-sm tracking-wide mb-4" style={{ color: ACCENT }}>// DIAGNOSTICS &amp; SYSTEM ARCHITECTURE</p>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl leading-tight mb-8 text-white">
-            I'm Aditya, a React Native engineer who takes mobile products from architecture to the App Store and Play Store. Open to freelance work.
+            I&apos;m Aditya, a React Native engineer who takes mobile products from architecture to the App Store and Play Store. Open to freelance work.
           </h2>
 
           <div className="grid sm:grid-cols-2 gap-3 mb-8">
@@ -137,7 +132,7 @@ function About({ notify }) {
             <p className="font-mono text-[11px] text-gray-500 mb-3">TECH STACK (hover or tap a category)</p>
             <div className="divide-y divide-gray-800">
               {stack.map((row, i) => (
-                <button key={row.cat} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
+                <button type="button" key={row.cat} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
                   className="w-full text-left py-3 grid sm:grid-cols-[150px_1fr] gap-2 items-start">
                   <span className="text-xs font-mono" style={{ color: active === i ? ACCENT : '#9ca3af' }}>{row.cat}</span>
                   <span className="flex flex-wrap gap-1.5">
@@ -159,7 +154,6 @@ function About({ notify }) {
           </div>
         </div>
 
-        {/* ---------- right: avatar, metrics, command hub ---------- */}
         <div className="space-y-4">
           <AvatarCard />
 
@@ -202,7 +196,6 @@ function About({ notify }) {
             </div>
           </div>
 
-          {/* command hub */}
           <div className={`${glass} p-4 space-y-3`} style={edge}>
             <p className="font-mono text-[11px] text-gray-500">COMMAND HUB / OPEN TO FREELANCE PROJECTS</p>
             <motion.a href={profile.resume} download="Aditya_Verma_Resume.pdf" onClick={() => notify('Resume downloading')}
@@ -216,7 +209,7 @@ function About({ notify }) {
               <span className="text-[10px] font-mono font-normal">{meta}</span>
             </motion.a>
 
-            <button onClick={copyEmail} className={`${key} w-full`}>
+            <button type="button" onClick={copyEmail} className={`${key} w-full`}>
               <span className="flex items-center gap-3"><Mail size={18} style={{ color: ACCENT }} /> Copy email</span>
               <span className="text-xs text-gray-500">{profile.email}</span>
             </button>

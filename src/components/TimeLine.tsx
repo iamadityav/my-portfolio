@@ -1,6 +1,4 @@
-// src/components/TimeLine.jsx
-// "Deployment Console": career as a git graph. Main trunk to the v3.0.0 release,
-// side work branches out and merges back. Each commit is an expandable PR card.
+// src/components/TimeLine.jsx: "Deployment Console" git graph
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { VoiceApp } from './Hero';
@@ -11,7 +9,6 @@ const BRANCH_X = 72;
 const DOT_Y = 28;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// T = main trunk commit, B = side branch (forks from the previous trunk commit, merges into the next)
 const commits = [
   { lane: 'T', tag: 'chore', ver: '0.1.0', year: '2019', title: 'Start B.Tech at G.L. Bajaj Institute',
     body: 'Bachelor of Technology in New Delhi NCR, 2019 to 2023.', stats: [['Degree', 'B.Tech']], stack: [] },
@@ -56,7 +53,7 @@ function Rail({ i, head }) {
   const c = commits[i];
   const prev = commits[i - 1];
   const isBranch = c.lane === 'B';
-  const mergeRow = prev && prev.lane === 'B'; // merge curve arrives at this trunk commit
+  const mergeRow = prev && prev.lane === 'B';
   const reached = head >= i;
   const x = isBranch ? BRANCH_X : TRUNK_X;
   return (
@@ -78,7 +75,7 @@ function Rail({ i, head }) {
 function Card({ c, isOpen, isHead, onToggle }) {
   return (
     <div className="rounded-xl border bg-gray-900/70 backdrop-blur" style={{ borderColor: isHead ? ACCENT : '#1f2937' }}>
-      <button onClick={onToggle} className="w-full text-left p-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <button type="button" onClick={onToggle} className="w-full text-left p-3 flex flex-wrap items-center gap-x-3 gap-y-1">
         <span className="text-[10px] px-1.5 py-0.5 rounded font-mono" style={{ color: '#000', background: tagStyle[c.tag] }}>{c.tag}</span>
         <span className="font-semibold text-sm text-white">{c.title}</span>
         <span className="ml-auto text-[11px] font-mono text-gray-500">v{c.ver} / {c.year}</span>
@@ -162,11 +159,10 @@ function TimeLine() {
   };
 
   return (
-    <section id="timeline" className="relative min-h-screen py-20 px-4 sm:px-8 overflow-hidden text-white">
-      {/* perspective grid floor */}
+    <section id="timeline" className="relative min-h-screen py-20 px-4 sm:px-8 overflow-x-clip text-white">
       <div className="absolute inset-x-0 top-0 h-[420px] pointer-events-none opacity-40" aria-hidden="true"
         style={{
-          backgroundImage: 'linear-gradient(rgba(58,191,0,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(58,191,0,.28) 1px, transparent 1px)',
+          // backgroundImage: 'linear-gradient(rgba(58,191,0,.28) 1px, transparent 1px), linear-gradient(90deg, rgba(58,191,0,.28) 1px, transparent 1px)',
           backgroundSize: '48px 48px', transform: 'perspective(500px) rotateX(62deg)', transformOrigin: 'top',
           maskImage: 'linear-gradient(black, transparent)', WebkitMaskImage: 'linear-gradient(black, transparent)',
         }} />
@@ -175,14 +171,13 @@ function TimeLine() {
         <p className="font-mono text-xs tracking-widest mb-2" style={{ color: ACCENT }}>DEPLOYMENT CONSOLE</p>
         <h2 className="font-display font-extrabold text-4xl sm:text-5xl mb-6" style={{ color: ACCENT }}>Release History</h2>
 
-        {/* terminal */}
         <div className="rounded-xl border border-gray-800 bg-gray-950/90 backdrop-blur p-4 mb-10 font-mono text-sm">
           <label className="flex items-center gap-2">
             <span style={{ color: ACCENT }}>&gt;</span>
             <input value={cmd} onChange={(e) => setCmd(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && run()}
               disabled={running} spellCheck={false} aria-label="Console command"
               className="flex-1 bg-transparent outline-none text-white disabled:opacity-60" />
-            <button onClick={run} disabled={running} className="px-3 py-1 rounded text-xs font-semibold text-black disabled:opacity-50" style={{ background: ACCENT }}>
+            <button type="button" onClick={run} disabled={running} className="px-3 py-1 rounded text-xs font-semibold text-black disabled:opacity-50" style={{ background: ACCENT }}>
               {running ? 'Running' : 'Run'}
             </button>
           </label>
@@ -190,7 +185,6 @@ function TimeLine() {
           <p className="mt-1 text-[11px] text-gray-600">Try: start-my-journey --year=2023</p>
         </div>
 
-        {/* git graph */}
         <div>
           {commits.map((c, i) => (
             <div key={i} ref={(el) => { rows.current[i] = el; }} className="relative pl-[104px] pb-4">

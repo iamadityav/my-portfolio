@@ -12,10 +12,8 @@ import CodePlayground from './components/CodePlayground';
 import About from './components/About';
 // @ts-ignore
 import { StatusBar, TabBar, Toast } from './components/PhoneChrome';
-// @ts-ignore
 import { PerfMonitor } from './components/PerfMonitor';
 
-// Soft electric-lime glows drifting behind everything (the canvas stays dark, but not flat)
 const blobs = [
   { top: '-10%', left: '-10%', size: '60vw', dx: 60, dy: 40, a: 0.16 },
   { top: '35%', left: '55%', size: '55vw', dx: -50, dy: 60, a: 0.12 },
@@ -32,7 +30,7 @@ function App() {
   };
 
   return (
-    <div>
+    <div className="overflow-x-clip">
       <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         {blobs.map((b, i) => (
           <motion.div
