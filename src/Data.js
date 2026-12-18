@@ -6,7 +6,7 @@ export const profile = {
   email: 'iamadityav@gmail.com',
   linkedin: 'https://linkedin.com/in/aditya-verma-b05604195',
   github: 'https://github.com/iamadityav',
-  resume: `${import.meta.env.BASE_URL}resume.pdf`, // put the PDF at public/resume.pdf
+  resume: `${import.meta.env.BASE_URL}resume.pdf`,
 };
 
 export const skills = [
